@@ -1,6 +1,6 @@
 ### Overview
 
-The **TextureFactory** handles all texture creation requests. A system of **TextureFactoryModule** objects handle each specific texture format. 
+The **TextureFactory** handles all texture creation requests. A system of **TextureModule** objects handle each specific texture format. 
 
 ### Usage
 
