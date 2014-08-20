@@ -1,4 +1,3 @@
-# TextureCache
 ### Overview
 
 The **TextureCache** maintains a collection of all **Texture** objects currently in memory. It automatically handles the unloading of textures using a LRU (Least Recently Used) scheme. When a texture is loaded into memory, or when one already in memory is requested, it is provided a timestamp. 
