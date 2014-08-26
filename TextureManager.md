@@ -2,7 +2,7 @@
 
 The **TextureManager** class is the interface through which all [Texture](Texture) objects should be created and retrieved. It employs a [TextureCache](TextureCache) to handle texture loading/unloading.
 
-At initialization the manager populates a map of all valid texture files inside the assets directory. If new files are added during runtime execution, then the map will have to be explicitly re-populated.
+At initialization the manager populates a map of all valid texture files inside the assets directory. This map will have to be explicitly repopulated if new files are added to the assets folder during runtime execution.
 
 ### Usage
 
