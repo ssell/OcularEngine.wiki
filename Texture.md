@@ -4,9 +4,9 @@
 
 The **Texture** class is the parent of all textures in the Ocular Engine. There are multiple child texture classes available:
 
-* Texture1D
-* Texture2D
-* Texture3D
+* [Texture1D](Texture1D)
+* [Texture2D](Texture2D)
+* [Texture3D](Texture3D)
 
 ### Usage
 
