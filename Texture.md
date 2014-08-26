@@ -1,3 +1,5 @@
+> Inherits from: [Object](Object)
+
 ### Overview
 
 The **Texture** class is the parent of all textures in the Ocular Engine. There are multiple child texture classes available:
