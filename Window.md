@@ -1,6 +1,8 @@
 ### Overview
 
-A **Window** represents just that - a single window. Typical usage involves only a single Window over the lifetime of the application. But some special circumstances may require additional Windows (option/splash screens, multi-monitor rendering, etc.). Each Window has an associated [RenderContext](RenderContext).
+A **Window** represents just that - a single window. Typical usage involves only a single Window over the lifetime of the application. But some special circumstances may require additional Windows (option/splash screens, multi-monitor rendering, etc.). 
+
+Each Window has an associated [RenderContext](RenderContext).
 
 ### Usage
 
