@@ -1,0 +1,1 @@
+More to come, but a good rule of thumb is **never send events in code that processes them!** This is to help prevent cycles which will quickly crash the application.
