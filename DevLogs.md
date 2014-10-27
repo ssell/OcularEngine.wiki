@@ -61,4 +61,8 @@ A minimal reconstruction of this crash:
         delete original;
     }
 
-In general, any error containing `Expression: _BLOCK_TYPE_IS_VALID(pHead->nBlockUse)` is referring to a double deletion.
+In general, any error containing 
+
+    Expression: _BLOCK_TYPE_IS_VALID(pHead->nBlockUse) 
+
+is referring to a double deletion.
