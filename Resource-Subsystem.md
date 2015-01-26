@@ -30,7 +30,19 @@ A key part of the resource subsystem is knowing where to look for the resource f
 
 When a `Resources/` directory is discovered, it content's are searched recursively and all discovered files are tracked by the `ResourceManager` at the time of it's initialization. The manager can be forced to re-check the resource folders for new or removed files by calling `ResourceManager::ForceSourceRefresh` which is useful if you know, or expect, that files have been modified.
 
-Multiple `Resources/` folders may be used, but care should be taken to ensure that there are no naming conflicts to avoid the wrong resource file from being used.
+Multiple `Resources/` folders may be used, but care should be taken to ensure that there are no naming conflicts to avoid the wrong resource file from being used. In the event of a naming conflict, a warning will be generated during resource filesystem exploration (or refresh) and the first-discovered file will be the one tracked.
+
+For example in the case of:
+
+    Resources/
+        Textures/
+            Grass.png
+    Models/
+        Resources/
+            Textures/
+                Grass.png
+
+then the `Resources/Textures/Grass.png` will be used instead of `Models/Resources/Textures/Grass.png`.
 
 ### Resource Class
 
