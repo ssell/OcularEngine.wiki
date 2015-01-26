@@ -1,0 +1,1 @@
+The resource subsystem manages the loading, unloading, and tracking of all file-based resources used by the engine.
