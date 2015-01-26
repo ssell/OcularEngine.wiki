@@ -4,7 +4,7 @@ The resource subsystem manages the loading, unloading, and tracking of all file-
 
 General use of the resource system revolves around a single class, `ResourceManager`, and just one of it's public methods: `GetResource`. Though many more methods are available for more advanced usage, typical system use will not employ them.
 
-When requesting a resource, you simply provide the local path and filename of the resource from the root `Resources/` directory (or directories), minus the filename. For example, if you have a resource structure as follows:
+When requesting a resource, you simply provide the local path and filename of the resource from the root `Resources/` directory (or directories), minus the extension. For example, if you have a resource structure as follows:
 
     OcularProject/
         Binaries/
