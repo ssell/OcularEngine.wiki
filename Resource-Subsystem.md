@@ -2,7 +2,7 @@
 
 The resource subsystem manages the loading, unloading, and tracking of all file-based resources used by the engine. This includes any textures, models, shaders, or any other form of data that is stored on-disk.
 
-## Detailed Design
+## Design
 
 ### File System
 
@@ -31,6 +31,7 @@ The following public methods are available from the `ResourceManager`:
 | **IsLoaded** | If the resource is currently in-memory, returns true. |
 | **SetMemoryLimit** | Sets the upper-limit of the amount of memory to use before resources have to be unloaded. |
 | **SetPriorityBehaviour** | Sets the method in which resources are evaluated to determine if they are the next to be unloaded. |
-| **SetRootDirectory** | Sets the root directory for all resource files. |
+| **SetSourceBlacklist** | Adds or removes file patterns to the ResourceManager's blacklist. |
+| **SetSourceDirectory** | Sets the name of the source director(ies) to check for resource files in. |
 
 Internally, resources are stored in an STL `unordered_map` for [fast access](http://supercomputingblog.com/windows/ordered-map-vs-unordered-map-a-performance-study/). The key is the local path from the root directory, excluding file extension.
