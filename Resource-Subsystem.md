@@ -2,6 +2,26 @@
 
 The resource subsystem manages the loading, unloading, and tracking of all file-based resources used by the engine. This includes any textures, models, shaders, or any other form of data that is stored on-disk.
 
+General use of the resource system revolves around a single class, `ResourceManager`, and just one of it's public methods: `GetResource`. Though many more methods are available for more advanced usage, typical system use will not employ them.
+
+When requesting a resource, you simply provide the local path and filename of the resource from the root `Resources/` directory (or directories), minus the filename. For example, if you have a resource structure as follows:
+
+    OcularProject/
+        Binaries/
+        Intermediate/
+        Resources/
+            Models/
+            Textures/
+                Buildings/
+                Terrain/
+                    GrassDead.png
+                    GrassGreen.tga
+        Source/
+
+You would retrieve the `GrassGreen.tga` texture as follows:
+
+    ResourceManager->getResource("Textures/Terrain/GrassGreen");
+
 ## Design
 
 ### File System
@@ -9,6 +29,8 @@ The resource subsystem manages the loading, unloading, and tracking of all file-
 A key part of the resource subsystem is knowing where to look for the resource files. By default, it looks for any folder named `Resources/`, at or below the running directory level. The folder to search for may be changed by calling `ResourceManager::SetRootDirectory`.
 
 When a `Resources/` directory is discovered, it content's are searched recursively and all discovered files are tracked by the `ResourceManager` at the time of it's initialization. The manager can be forced to re-check the resource folders for new or removed files by calling `ResourceManager::ForceSourceRefresh` which is useful if you know, or expect, that files have been modified.
+
+Multiple `Resources/` folders may be used, but care should be taken to ensure that there are no naming conflicts to avoid the wrong resource file from being used.
 
 ### Resource Class
 
