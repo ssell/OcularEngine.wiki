@@ -79,6 +79,6 @@ Internally, resources are stored in an STL `unordered_map` for [fast access](htt
 
 ### Unmanaged Resources
 
-While most, if not all, resources will reside in the designated resource directories, there may be times that the user will want to either do a one-off instance of resource creation or load a resource from a untracked directory.
+While most, if not all, resources will reside in the designated resource directories, there may be times that the user will want to either do a one-off instance of resource creation or load a resource from an untracked directory.
 
 To facilitate this need, the `ResourceManager` can explicitly create a new resource via `::loadUnamanaged`. The resource created by this is not tracked by the manager and it is up to the caller to properly release it.
