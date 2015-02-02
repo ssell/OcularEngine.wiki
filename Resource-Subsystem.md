@@ -69,6 +69,7 @@ The following public methods are available from the `ResourceManager`:
 | **GetMemoryUsageDetailed** | Returns a detailed listing of the amount of memory managed, broken up by resource type. | 
 | **GetResource** | Retrieves a reference to the resource. It is loaded if not in memory. |
 | **IsLoaded** | If the resource is currently in-memory, returns true. |
+| **LoadUnmanaged** | Loads a resource file outside of the resource directories that will not be managed. |
 | **SetMemoryLimit** | Sets the upper-limit of the amount of memory to use before resources have to be unloaded. |
 | **SetPriorityBehaviour** | Sets the method in which resources are evaluated to determine if they are the next to be unloaded. |
 | **SetSourceBlacklist** | Adds or removes file patterns to the ResourceManager's blacklist. |
