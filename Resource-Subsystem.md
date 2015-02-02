@@ -76,3 +76,9 @@ The following public methods are available from the `ResourceManager`:
 | **SetSourceDirectory** | Sets the name of the source director(ies) to check for resource files in. |
 
 Internally, resources are stored in an STL `unordered_map` for [fast access](http://supercomputingblog.com/windows/ordered-map-vs-unordered-map-a-performance-study/). The key is the local path from the root directory, excluding file extension.
+
+### Unmanaged Resources
+
+While most, if not all, resources will reside in the designated resource directories, there may be times that the user will want to either do a one-off instance of resource creation or load a resource from a untracked directory.
+
+To facilitate this need, the `ResourceManager` can explicitly create a new resource via `::loadUnamanaged`. The resource created by this is not tracked by the manager and it is up to the caller to properly release it.
