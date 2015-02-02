@@ -48,6 +48,12 @@ then the `Resources/Textures/Grass.png` will be used instead of `Models/Resource
 
 ...
 
+### ResourceExplorer Class
+
+Responsible for discovering all resource files.
+
+...
+
 ### ResourceManager Class
 
 The `ResourceManager` is the interface through which the user retrieves any valid resource. Although the user may explicitly request to load or unload a specific resource (for example in a loading screen when they know the resource is about to be used), this process is usually handled automatically by the manager.
