@@ -22,6 +22,10 @@ You would retrieve the `GrassGreen.tga` texture as follows:
 
     ResourceManager->getResource("Textures/Terrain/GrassGreen");
 
+**Note:** 
+
+The relative path provided to `getResource` is operating system independent. On Windows you may use `/` and on Linux-based systems `\\`. The manager converts them internally to what the native system uses. Feel free to mix and match (e.g `/path\\to/resource`), but just don't get too crazy and start using `\/` or `/\`!
+
 ## Design
 
 ### File System
