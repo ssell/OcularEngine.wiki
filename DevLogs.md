@@ -66,3 +66,25 @@ In general, any error containing
     Expression: _BLOCK_TYPE_IS_VALID(pHead->nBlockUse) 
 
 is referring to a double deletion.
+
+## DevLog 0002
+
+If you experience the following "Internal Compiler Error":
+
+![](http://i.imgur.com/TrOX1qR.png)
+
+    1>c:\ocularengine\ocularcore\include\utilities\structures\prioritylist.hpp(371): fatal error C1001: An internal error has occurred in the compiler.
+    1>  (compiler file 'f:\dd\vctools\compiler\cxxfe\sl\p1\c\convert.cpp', line 9609)
+    1>   To work around this problem, try simplifying or changing the program near the locations listed above.
+    1>  Please choose the Technical Support command on the Visual C++ 
+    1>   Help menu, or open the Technical Support help file for more information
+    1>          c:\ocularengine\ocularcore\include\utilities\structures\prioritylist.hpp(49) : while compiling class template member function 'Ocular::Utils::PriorityList<Ocular::Core::AEventListener *,256>::PriorityList(void)'
+    1>          c:\ocularengine\ocularcore\src\events\eventmanager.cpp(31) : see reference to function template instantiation 'Ocular::Utils::PriorityList<Ocular::Core::AEventListener *,256>::PriorityList(void)' being compiled
+    1>          c:\ocularengine\ocularcore\include\events\eventmanager.hpp(65) : see reference to class template instantiation 'Ocular::Utils::PriorityList<Ocular::Core::AEventListener *,256>' being compiled
+    1>  AEvent.cpp
+    1>c1xx : fatal error C1001: An internal error has occurred in the compiler.
+    1>  (compiler file 'msc1.cpp', line 1325)
+    1>   To work around this problem, try simplifying or changing the program near the locations listed above.
+    1>  Please choose the Technical Support command on the Visual C++ 
+
+Then you need to update your Visual Studio 2013. Upgrading from `Update 2 RC` to `Update 4 RC` resolved the issue for myself.
