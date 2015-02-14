@@ -23,3 +23,33 @@ This is the class that the manager tracks and will be either invoked for or retu
 This is a simple class that exists solely to handle the registering of a class with the manager.
 
 ## Implementation
+
+The following C++ example implementation demonstrates how you may create your own self-registering system.
+
+### Manager
+
+**ProductManager.hpp**
+
+    class ProductManager
+    {
+    public:
+
+        static ProductManager& Get()
+        {
+            static ProductManager instance;
+            return instance;
+        }
+
+        void AddProduct(std::shared_ptr<IProduct> product)
+        {
+            m_StoredProducts.push_back(product);
+        }
+
+    protected:
+
+    private:
+
+        std::list<std::shared_ptr<IProduct>> m_StoredProducts;
+    };
+
+...
