@@ -98,7 +98,12 @@ Here we begin using the power of C++ templates to handle the class registering.
 
             if(product != nullptr)
             {
-                ProductManager::Get().AddProduct(std::shared_ptr<IProduct>(new T()));
+                ProductManager::Get().AddProduct(std::shared_ptr<IProduct>(product));
+            }
+            else
+            {
+                delete t;
+                t = nullptr;
             }
         }
 
@@ -108,4 +113,41 @@ Here we begin using the power of C++ templates to handle the class registering.
     };
 
     #define REGISTER_PRODUCT(T) ProductRegister<T> __RegisteredProduct;
+
+Using the power of templates, we can attempt to add an object of any class to the manager. Let's carry on quickly to using this new template class before explaining why this is so crucial.
+
+**ProductOne.hpp**
+
+    class ProductOne : public IProduct
+    {
+    public:
+
+        ProductOne();
+        ~ProductOne();
+
+        virtual std::string GetMessage();
+
+    protected:
+
+    private:
+    }
+
+**ProductOne.cpp**
+
+    REGISTER_PRODUCT(ProductOne)
+
+    ProductOne::ProductOne()
+    {
+        // ...
+    }
+
+    ProductOne::~ProductOne()
+    {
+        // ...
+    }
+
+    std::string ProductOne::GetMessage()
+    {
+        // ...
+    }
 
