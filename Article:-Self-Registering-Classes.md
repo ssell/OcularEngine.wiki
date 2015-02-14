@@ -75,3 +75,28 @@ Very basic and generic interface.
     };
 
 A very simple singleton implementation of a 'Product' manager. New products can be added and the user can query the number of products registered with it.
+
+### The Magic
+
+What do we have so far? A very basic product and manager. 
+
+So now what?
+
+Here we begin using the power of C++ templates to handle the class registering.
+
+    template<class T>
+    class ProductRegister
+    {
+    public:
+
+        ProductRegister()
+        {
+            ProductManager::Get().AddProduct(std::shared_ptr<IProduct>(new T()));
+        }
+
+    protected:
+
+    private:
+    };
+
+    #define REGISTER_PRODUCT(T) ProductRegister<T> __RegisteredProduct;
