@@ -195,3 +195,4 @@ An example of this situation is a resource system. This system naturally require
 
 Only one of each of these loaders will be necessary. It is also not practicable to manually register these loader classes. So for this, self-registration is perfect.
 
+But, if we have a manager that can have multiple instances of the same object (for example an event distributor that relays messages to listeners), then other techniques will be required.
