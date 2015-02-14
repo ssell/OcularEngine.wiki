@@ -8,6 +8,18 @@ So what is the solution? Self-registering classes. These automatically register 
 
 ## Design
 
-...
+A self-registering system can be broken into the following components.
+
+### Manager
+
+This is the class that needs to know about the registrant. These typically are based around a container or map. The user provides some form of identifier (integer UID, string, etc.) and is returned the associated registered object.
+
+### Registrant
+
+This is the class that the manager tracks and will be either invoked for or returned to the user.
+
+### Registrar 
+
+This is a simple class that exists solely to handle the registering of a class with the manager.
 
 ## Implementation
