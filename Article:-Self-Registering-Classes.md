@@ -26,6 +26,23 @@ This is a simple class that exists solely to handle the registering of a class w
 
 The following C++ example implementation demonstrates how you may create your own self-registering system.
 
+### Product
+
+**IProduct.hpp**
+
+    class IProduct
+    {
+    public:
+
+        virtual std::string GetMessage() = 0;
+
+    protected:
+
+    private:
+    }
+
+Very basic and generic interface.
+
 ### Manager
 
 **ProductManager.hpp**
@@ -45,6 +62,11 @@ The following C++ example implementation demonstrates how you may create your ow
             m_StoredProducts.push_back(product);
         }
 
+        unsigned GetNumProducts()
+        {
+            return static_cast<unsigned>(m_StoredProducts.size());
+        }
+
     protected:
 
     private:
@@ -52,4 +74,4 @@ The following C++ example implementation demonstrates how you may create your ow
         std::list<std::shared_ptr<IProduct>> m_StoredProducts;
     };
 
-...
+A very simple singleton implementation of a 'Product' manager. New products can be added and the user can query the number of products registered with it.
