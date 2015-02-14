@@ -186,3 +186,12 @@ Using the above source examples, we can construct a very simple program that sho
     Number of registered products: 1
 
 And voilà! No need for some giant parent header, or manual registration, or anything else. Simply run the program and the products are automatically registered with the manager.
+
+### Uses
+
+While very effective at what it does, the above technique of registration does have some downfalls. Chief among these is that it is only suitable for situations where only a single instance of a class is desired.
+
+An example of this situation is a resource system. This system naturally requires a manager to determine when to load/unload a resource. It can also use specialized resource loaders that each handle a specific type of resource.
+
+Only one of each of these loaders will be necessary. It is also not practicable to manually register these loader classes. So for this, self-registration is perfect.
+
