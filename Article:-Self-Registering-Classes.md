@@ -47,6 +47,8 @@ Very basic and generic interface.
 
 **ProductManager.hpp**
 
+    #include "IProduct.hpp"
+
     class ProductManager
     {
     public:
@@ -84,14 +86,16 @@ So now what?
 
 Here we begin using the power of C++ templates to handle the class registering.
 
-**ProductRegister.hpp**
+**ProductRegistrar.hpp**
+
+    #include "IProduct.hpp"
 
     template<class T>
-    class ProductRegister
+    class ProductRegistrar
     {
     public:
 
-        ProductRegister()
+        ProductRegistrar()
         {
             T t = new T();
             IProduct* product = dynamic_cast<IProduct*>(t);
@@ -112,11 +116,13 @@ Here we begin using the power of C++ templates to handle the class registering.
     private:
     };
 
-    #define REGISTER_PRODUCT(T) ProductRegister<T> __RegisteredProduct;
+    #define REGISTER_PRODUCT(T) ProductRegistrar<T> __RegisteredProduct;
 
 Using the power of templates, we can attempt to add an object of any class to the manager. Let's carry on quickly to using this new template class before explaining why this is so crucial.
 
 **ProductOne.hpp**
+
+    #include "IProduct.hpp"
 
     class ProductOne : public IProduct
     {
@@ -133,6 +139,9 @@ Using the power of templates, we can attempt to add an object of any class to th
     }
 
 **ProductOne.cpp**
+
+    #include "ProductOne.hpp"
+    #include "ProductRegistrar.hpp"
 
     REGISTER_PRODUCT(ProductOne)
 
@@ -151,3 +160,29 @@ Using the power of templates, we can attempt to add an object of any class to th
         // ...
     }
 
+Here we have an implementation of our `IProduct` class. If you look at the source file, we do not care at all about the actual inner-workings of `ProductOne`. This is in contrast to some other methods of class registering that may require the class to register with the manager in it's constructor or some other initialization step.
+
+Simply invoking the `REGISTER_PRODUCT` macro adds a new `ProductOne` instance to the manager. Nothing else needs to be done.
+
+Other registering techniques require some parent header that explicitly registers each class with the manager. This works until a developer adds a new product but forgets to update the parent header. Or a user wishes to add additional functionality but does not have access to the header. Or some other situation where poor encapsulation prevents expansion of the system.
+
+## In Action
+
+Using the above source examples, we can construct a very simple program that shows self-registration in action.
+
+### main.cpp
+
+    #include "ProductManager.hpp"
+    #include <iostream>
+
+    void main(int argc, char** argv)
+    {
+        unsigned numProducts = ProductMananger::Get().GetNumProducts();
+        std::cout << "Number of registered products: " << numProducts << std::endl;
+    }
+
+### Output
+
+    Number of registered products: 1
+
+And voilà! No need for some giant parent header, or manual registration, or anything else. Simply run the program and the products are automatically registered with the manager.
