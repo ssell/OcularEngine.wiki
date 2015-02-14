@@ -84,6 +84,8 @@ So now what?
 
 Here we begin using the power of C++ templates to handle the class registering.
 
+**ProductRegister.hpp**
+
     template<class T>
     class ProductRegister
     {
@@ -91,7 +93,13 @@ Here we begin using the power of C++ templates to handle the class registering.
 
         ProductRegister()
         {
-            ProductManager::Get().AddProduct(std::shared_ptr<IProduct>(new T()));
+            T t = new T();
+            IProduct* product = dynamic_cast<IProduct*>(t);
+
+            if(product != nullptr)
+            {
+                ProductManager::Get().AddProduct(std::shared_ptr<IProduct>(new T()));
+            }
         }
 
     protected:
@@ -100,3 +108,4 @@ Here we begin using the power of C++ templates to handle the class registering.
     };
 
     #define REGISTER_PRODUCT(T) ProductRegister<T> __RegisteredProduct;
+
