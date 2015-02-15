@@ -8,4 +8,4 @@ For example, with the `ResourceLoaderRegistrar`, there is the following macro de
 
     #define OCULAR_REGISTER_RESOURCE_LOADER(T) Ocular::Core::ResourceLoaderRegistrar<T> OCULAR_INTERNAL_RegisterResourceLoader();
 
-Under no circumstances should any object beginning with `OCULAR_RESERVED_` be invoked, referenced, etc. by the user.
+Under no circumstances should any object beginning with `OCULAR_INTERNAL_` be invoked, referenced, etc. by the user.
