@@ -97,7 +97,7 @@ Here we begin using the power of C++ templates to handle the class registering.
 
         ProductRegistrar()
         {
-            T t = new T();
+            T* t = new T();
             IProduct* product = dynamic_cast<IProduct*>(t);
 
             if(product != nullptr)
