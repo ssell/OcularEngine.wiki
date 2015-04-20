@@ -60,5 +60,15 @@ Methods should use camel-case:
 
 Public member variables should use camel-case, while private member variables should use pascal-case and be appended by `m_`. Private member pointers should be appended by `m_p`. 
 
+    class SomeClass
+    {
+    public:
 
+        float length;
+
+    private:
+
+        int  m_RealLength;
+        int* m_pLengthPointer;
+    };
  
