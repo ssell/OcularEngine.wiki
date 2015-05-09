@@ -1,0 +1,35 @@
+# Mathematics
+
+## General
+
+### Fourier Transforms
+
+**Computer Graphics: Principles and Practice, 3rd Edition**
+
+Chapter 18. Images and Signal Processing (especially 18.10. The Fourier Transforms)
+
+**BetterExplained: An Interactive Guide to the Fourier Transform**
+
+http://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/
+
+**(Video) Introduction to the Fourier Transform**
+
+https://www.youtube.com/watch?v=1JnayXHhjlg
+
+**(Q&A) Fourier Transform for Dummies**
+
+http://math.stackexchange.com/questions/1002/fourier-transform-for-dummies
+
+## Noise
+
+### Perlin Noise
+
+http://www.noisemachine.com/talk1/
+
+http://mrl.nyu.edu/~perlin/doc/oscar.html#noise
+
+http://freespace.virgin.net/hugo.elias/models/m_perlin.htm
+
+### Wavelet
+
+http://graphics.pixar.com/library/WaveletNoise/paper.pdf
