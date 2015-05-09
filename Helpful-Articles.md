@@ -20,6 +20,12 @@ https://www.youtube.com/watch?v=1JnayXHhjlg
 
 http://math.stackexchange.com/questions/1002/fourier-transform-for-dummies
 
+### Interpolation
+
+Comparison of interpolation methods. Also information on regression, curve fitting, etc.
+
+http://paulbourke.net/miscellaneous/interpolation/
+
 ## Noise
 
 ### Perlin Noise
