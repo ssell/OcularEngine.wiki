@@ -26,6 +26,12 @@ Comparison of interpolation methods. Also information on regression, curve fitti
 
 http://paulbourke.net/miscellaneous/interpolation/
 
+### Intersections
+
+List of resources describing implementations of all desirable intersection tests.
+
+http://www.realtimerendering.com/intersections.html
+
 ## Noise
 
 ### Perlin Noise
