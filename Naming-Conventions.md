@@ -39,7 +39,7 @@ Abstract classes should be appended by `A`:
 
 ## Functions and Methods
 
-Standalone functions should use pascal-case. Example:
+Standalone (and static) functions should use pascal-case. Example:
 
     namespace Math
     {
