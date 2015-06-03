@@ -26,6 +26,18 @@ Comparison of interpolation methods. Also information on regression, curve fitti
 
 http://paulbourke.net/miscellaneous/interpolation/
 
+## Computational Geometry
+
+### Convex Hulls
+
+Creation of 2D Convex Hulls:
+
+http://www.geometrictools.com/GTEngine/Include/GteConvexHull2.h
+
+Creation of 3D Convex Hulls:
+
+http://www.geometrictools.com/GTEngine/Include/GteConvexHull3.h
+
 ### Intersections
 
 List of resources describing implementations of all desirable intersection tests.
