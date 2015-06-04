@@ -30,6 +30,14 @@ http://paulbourke.net/miscellaneous/interpolation/
 
 ### Convex Hulls
 
+QuickHull Algorithm (with accompanying applet demo):
+
+http://www.cse.yorku.ca/~aaw/Hang/quick_hull/Algorithm.html
+
+QuickHull in 3D:
+
+http://thomasdiewald.com/blog/?p=1888
+
 Creation of 2D Convex Hulls:
 
 http://www.geometrictools.com/GTEngine/Include/GteConvexHull2.h
