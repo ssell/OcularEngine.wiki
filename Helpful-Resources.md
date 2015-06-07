@@ -46,6 +46,10 @@ Creation of 3D Convex Hulls:
 
 http://www.geometrictools.com/GTEngine/Include/GteConvexHull3.h
 
+Presentation on QuickHull (2D and 3D):
+
+http://box2d.org/files/GDC2014/DirkGregorius_ImplementingQuickHull.pdf
+
 ### Intersections
 
 List of resources describing implementations of all desirable intersection tests.
