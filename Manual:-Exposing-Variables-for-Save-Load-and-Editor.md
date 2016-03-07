@@ -153,13 +153,13 @@ For any types that do not have a direct to/from string conversion, then they mus
                 m_Transform.onSave(child);
             }
 
-            if(m_pBoolean)
+            if(m_pRoutine)
             {
-                child = node->addChild("m_pBoolean", TypeName<bool>::name, "");
+                child = node->addChild("m_pRoutine", TypeName<ARoutine>::name, "");
 
                 if(child)
                 {
-                    m_pBoolean->onSave(child);
+                    m_pRoutine->onSave(child);
                 }
             }
         }
