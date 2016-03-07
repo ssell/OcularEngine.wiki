@@ -47,4 +47,125 @@ In general, if there is a valid `Ocular::Utils::TypeName<T>::name` for the type 
 
 ### Exposing Pointers
 
+If a pointer can be guaranteed to be instantiated prior to any load/save calls or exposable inspections, and it can also be guaranteed to be valid and exist for the lifetime of the object, then one can simply follow the directions in the **Exposing Variables** section.
+
+Otherwise in order to save and load it to disc, one must override `onLoad`/`onSave` and handle it manually.
+
+The `onLoad`/`onSave` methods interact with what is called a Builder Node Chain. Each instance of a `BuilderNode` has the following properties:
+
+* Name
+* Type
+* Value
+* Parent
+* Children
+
+Name/Type/Value are all strings, which allows the various loaders and savers to interact with the object data in a generic manner. So, during loading one will be pulling needed information out of a `BuilderNode`, and during saving one will be adding nodes to a pre-existing chain. One may also use overridden load and save methods as a way to transfer data to disc without directly exposing it for others to inspect or modify.
+
+At this point variables should be handled in one of two ways. The first approach is for any trivial variables that can be directly converted to and from a string.
+
+    void Foo::onLoad(BuilderNode const* node)
+    {
+        ObjectIO::onLoad(node);
+
+        if(node)
+        {
+            // We have a Vector3f we did not want to directly expose.
+            BuilderNode* child = node->findChild("m_Vector");
+
+            if(child)
+            {
+                m_Vector = OcularString->fromString<Vector3f>(child->value);
+            }
+
+            // Here is a boolean pointer we could not guarantee
+            if(m_pBoolean)
+            {
+                child = node->findChild("m_pBoolean");
+
+                if(child)
+                {
+                    &m_pBoolean = OcularString->fromString<bool>(child->value);
+                }
+            }
+        }
+    }
+
+    void Foo::onSave(BuilderNode* node)
+    {
+        ObjectIO::onSave(node);
+
+        if(node)
+        {
+            // addChild(name, type, value)
+            
+            node->addChild("m_Vector", TypeName<Vector3f>::name, OcularString->toString<Vector3f>(m_Vector));
+
+            if(m_pBoolean)
+            {
+                node->addChild("m_pBoolean", TypeName<bool>::name, OcularString->toString<bool>(&m_pBoolean));
+            }
+        }
+    }
+
+For any types that do not have a direct to/from string conversion, then they must inherit from `ObjectIO`. They can be manually saved and loaded as shown below.
+
+    void Foo::onLoad(BuilderNode const* node)
+    {
+        ObjectIO::onLoad(node);
+
+        if(node)
+        {
+            // We have a Transform we did not wish to expose
+
+            BuilderNode* child = node->findChild("m_Transform");
+
+            if(child)
+            {
+                m_Transform.onLoad(child);
+            }
+
+            // We have an ARoutine we could not guarantee
+
+            if(m_pRoutine)
+            {
+                child = node->findChild("m_pRoutine");
+
+                if(child)
+                {
+                    m_pRoutine->onLoad(child);
+                }
+            }
+        }
+    }
+
+    void Foo::onSave(BuilderNode* node)
+    {
+        ObjectIO::onSave(node);
+
+        if(node)
+        {
+            // addChild(name, type, value)
+
+            BuilderNode* child = node->addChild("m_Transform", TypeName<Transform>::name, "");
+
+            if(child)
+            {
+                m_Transform.onSave(child);
+            }
+
+            if(m_pBoolean)
+            {
+                child = node->addChild("m_pBoolean", TypeName<bool>::name, "");
+
+                if(child)
+                {
+                    m_pBoolean->onSave(child);
+                }
+            }
+        }
+    }
+
+It should be noted, that one will always be provided the immediate `BuilderNode` for the scope of the object. Any reading or writing in the Builder Node Chain should be done to the node that was directly given. Likewise, if invoking a child's save/load methods, then one should ensure that they are providing the proper child node to operate upon.
+
+
 ### Exposing Custom Types
