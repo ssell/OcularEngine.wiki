@@ -167,5 +167,45 @@ For any types that do not have a direct to/from string conversion, then they mus
 
 It should be noted, that one will always be provided the immediate `BuilderNode` for the scope of the object. Any reading or writing in the Builder Node Chain should be done to the node that was directly given. Likewise, if invoking a child's save/load methods, then one should ensure that they are providing the proper child node to operate upon.
 
-
 ### Exposing Custom Types
+
+While by default `OCULAR_EXPOSE` works with essentially all primitives and numerous core Ocular classes, one may need the ability to expose their own custom class. Doing so is easy, and requires only a few steps.
+
+First, the type must be properly registered using the `OCULAR_REGISTER_TYPE` macro (or `OCULAR_REGISTER_TYPE_CUSTOM`). 
+
+    namespace CustomNamespace
+    {
+        class CustomType
+        {
+            // ...
+        };
+    }
+
+    OCULAR_REGISTER_TYPE(CustomNamespace::CustomType);
+
+or
+
+    OCULAR_REGISTER_TYPE_CUSTOM(CustomNamespace::CustomType, "CustomType");
+
+If explicitly specifying the name, one must ensure there are no types already registered with the desired name. If there are, there may be conflicts when performing `toString`, `fromString`, etc.
+
+The second step varies on how the type should be represented. Either the type should be directly convertible to/from string or it should inherit from `ObjectIO`. Existing examples of both:
+
+Direct Conversion To/From String
+
+* Primitives (`uint32_t`, `float`, `bool`, etc.)
+* Ocular Math classes (`Vector3f`, `Matrix4x4`, `Quaternion`, etc.)
+* `std::string`
+* etc.
+
+Inherit `ObjectIO`
+
+* `SceneObject`
+* `ARoutine`
+* `ARenderable`
+* `Transform`
+* etc.
+
+To expose via string conversion, see the manual on String Conversions.
+
+Otherwise, ensure the type correctly exposes any necessary variables and properly overrides it's `onLoad`/`onSave` as needed.
