@@ -70,21 +70,21 @@ At this point variables should be handled in one of two ways. The first approach
         if(node)
         {
             // We have a Vector3f we did not want to directly expose.
-            BuilderNode* child = node->findChild("m_Vector");
+            const BuilderNode* vectorChild = node->getChild("m_Vector");
 
-            if(child)
+            if(vectorChild)
             {
-                m_Vector = OcularString->fromString<Vector3f>(child->value);
+                m_Vector = OcularString->fromString<Vector3f>(vectorChild->value);
             }
 
             // Here is a boolean pointer we could not guarantee
             if(m_pBoolean)
             {
-                child = node->findChild("m_pBoolean");
+                cconst BuilderNode* booleanChild = node->getChild("m_pBoolean");
 
                 if(child)
                 {
-                    &m_pBoolean = OcularString->fromString<bool>(child->value);
+                    &m_pBoolean = OcularString->fromString<bool>(booleanChild->value);
                 }
             }
         }
@@ -117,22 +117,22 @@ For any types that do not have a direct to/from string conversion, then they mus
         {
             // We have a Transform we did not wish to expose
 
-            BuilderNode* child = node->findChild("m_Transform");
+            const BuilderNode* transformChild = node->getChild("m_Transform");
 
             if(child)
             {
-                m_Transform.onLoad(child);
+                m_Transform.onLoad(transformChild);
             }
 
             // We have an ARoutine we could not guarantee
 
             if(m_pRoutine)
             {
-                child = node->findChild("m_pRoutine");
+                const BuilderNode* routineChild = node->getChild("m_pRoutine");
 
                 if(child)
                 {
-                    m_pRoutine->onLoad(child);
+                    m_pRoutine->onLoad(routineChild);
                 }
             }
         }
