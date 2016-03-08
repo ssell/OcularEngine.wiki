@@ -68,7 +68,7 @@ For example, Ocular already performs (among numerous other registrations):
     OCULAR_REGISTER_TYPE(float);
     OCULAR_REGISTER_TYPE_CUSTOM(Ocular::Math::Matrix3x3, "Matrix3x3");
 
-In order to assure that your type was registered correctly, make sure the following compiles and outputs the expected result:
+In order to ensure that your type was registered correctly, make sure the following compiles and outputs the expected result:
 
     std::cout << Utils::TypeName<CustomType>::name << std::endl;
 
