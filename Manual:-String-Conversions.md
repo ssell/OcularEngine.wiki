@@ -74,7 +74,7 @@ In order to ensure that your type was registered correctly, make sure the follow
 
 Example:
 
-    #include "Utils/Types.hpp"
+    #include "Utilities/Types.hpp"
 
     // ...
 
