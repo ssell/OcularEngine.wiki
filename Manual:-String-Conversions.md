@@ -92,7 +92,7 @@ The simplest way to register a to-string conversion for your type is with the `O
     OCULAR_REGISTER_TO_STRING(CustomType, OCULAR_TO_STRING_LAMBDA
     {
         std::string result;
-        CustomType instance = void_cast<CustomType>(raw);
+        CustomType* instance = void_cast<CustomType*>(raw);
 
         // ... perform instance to result conversion
 
