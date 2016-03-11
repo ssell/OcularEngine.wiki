@@ -31,7 +31,7 @@ Examples of the latter:
     {
         void* value = nullptr;
 
-        if(OcularString->fromString(TypeName<float>::name, str, value, sizeof(float)))
+        if(OcularString->fromString(TypeName<float>::name, str, value))
         {
             float converted = void_cast<float>(value);
         }
@@ -134,13 +134,15 @@ Registering from-string conversions follows nearly identically to that of to-str
 
     OCULAR_REGISTER_FROM_STRING(CustomType, OCULAR_FROM_STRING_LAMBDA
     {
-        static CustomType result;
-        
-        // ... perform str to result conversion
+        if(raw)
+        {
+            CustomType* result = void_cast<CustomType*>(raw);
 
-        return void_cast<CustomType>(result);
+            // ... perform string conversion
+
+        }
     });
 
 Where `OCULAR_FROM_STRING_LAMBDA` is defined as:
 
-    [](std::string const& str)->void*
+    [](std::string const& str, void* raw)->void
