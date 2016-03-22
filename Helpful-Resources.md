@@ -1,3 +1,5 @@
+https://packagecontrol.io/packages/Shader%20Syntax%20(GLSL%20HLSL%20Cg)
+
 # Mathematics
 
 ## General
