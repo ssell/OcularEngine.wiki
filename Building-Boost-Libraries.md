@@ -4,6 +4,14 @@ https://codeyarns.com/2014/06/06/how-to-build-boost-using-visual-studio/
 
 Attached the post contents in case the link goes dead.
 
+Addendum: I had to add the following flag in order to build static libraries that did not also require DLLs in VS2015:
+
+    link=static
+
+for a complete command of 
+
+    b2 link=static toolset=msvc-14.0 --build-type=complete --abbreviate-paths architecture=x86 address-model=64 install -j4
+    b2 link=static toolset=msvc-14.0 --build-type=complete --abbreviate-paths architecture=x86 address-model=32 install -j4
 
 ***
 
