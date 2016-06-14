@@ -7,7 +7,7 @@ Taking a screenshot involves three short steps:
 2. Refresh the Camera's Render Texture
 
 `auto renderTexture = camera->getRenderTexture();`
-    renderTexture->refresh();
+`renderTexture->refresh();`
 
 3. Save the Render Texture to a File
 
