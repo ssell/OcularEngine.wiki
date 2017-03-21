@@ -46,6 +46,33 @@ Note the following restrictions:
 
 ### Calculating Multisample Count and Quality
 
+A sample count of `1` with a quality of `0` indicates no multisampling.
+
+To enable multisampling, the sample count must be set to some power of two on the range `[2, D3D11_MAX_MULTISAMPLE_SAMPLE_COUNT]`. The true maximum count is implementation dependent, and so should be verified at runtime. This is done within Ocular using the following method:
+
+    ...
+
+### Creating Multisampled Views
+
+In order to make use of our multisampled resources, we must also use multisampled views. In fact, 
+
+> If multi-sample antialiasing is being used, all bound render targets and depth buffers must have the same sample counts and quality levels. ([Source](https://msdn.microsoft.com/en-us/library/windows/desktop/bb173072(v=vs.85).aspx))
+
+So not only must we have a multisampled render buffer, but also multisampled render target view, depth-stencil buffer, and depth-stencil view. Fortunately making a multisampled view requires only modifying the [`ViewDimension`](https://msdn.microsoft.com/en-us/library/windows/desktop/ff476206(v=vs.85).aspx) property of the descriptor. 
+
+For example, creating a multisampled render-target view can be as simple as:
+
+    CD3D11_RENDER_TARGET_VIEW_DESC rtvDescr(D3D11_RTV_DIMENSION_TEXTURE2DMS);
+
+### Summary
+
+In general, the following is required to make use of hardware MSAA (irregardless of approach) in Direct3D 11:
+
+* Multisampled render target resource.
+* Multisampled render target view.
+* Multisampled depth-stencil resource.
+* Multisampled depth-stencil view.
+
 ## ResolveSubresource (Approach A)
 
 This first approach, referred to as Approach A, revolves around the [`ID3D11DeviceContext::ResolveSubresource`](https://msdn.microsoft.com/en-us/library/windows/desktop/ff476474(v=vs.85).aspx) method.
@@ -94,7 +121,7 @@ As you are sure to remember, your modern flip-model swap chain [does not support
 This second render target has the following restrictions:
 
 * Must have identical dimensions to the backbuffer. 
-* Must be a form of the one of the following formats: `DXGI_FORMAT_R16G16B16A16_`, `DXGI_FORMAT_B8G8R8A8_`, `DXGI_FORMAT_R8G8B8A8_`
+* Must be a form of one of the following formats: `DXGI_FORMAT_R16G16B16A16_`, `DXGI_FORMAT_B8G8R8A8_`, `DXGI_FORMAT_R8G8B8A8_`
 
 The pseudo-code below shows the general idea of how to make use of `ResolveSubresource`. Specific implementation details of course varies between applications.
 
